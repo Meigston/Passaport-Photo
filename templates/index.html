@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Foto para Documento</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    margin:40px;
+}
+
+.container{
+    max-width:600px;
+}
+
+.preview{
+    margin-top:20px;
+}
+
+img{
+    max-width:250px;
+    border:1px solid #ccc;
+    padding:5px;
+}
+
+button{
+    padding:8px 16px;
+    margin-top:10px;
+}
+
+select{
+    padding:5px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Gerador de Foto para Documento</h2>
+
+<form method="POST" enctype="multipart/form-data">
+
+<input type="file" name="photo" required>
+
+<br><br>
+
+<label>Tamanho:</label>
+
+<select name="size">
+<option value="3x4">3x4</option>
+<option value="5x5">5x5</option>
+</select>
+
+<br><br>
+
+<button type="submit">Gerar Preview</button>
+
+</form>
+
+{% if preview %}
+
+<div class="preview">
+
+<h3>Preview</h3>
+
+<img src="data:image/jpeg;base64,{{ preview }}">
+
+</div>
+
+<br>
+
+<form action="/download" method="POST" enctype="multipart/form-data">
+
+<input type="file" name="photo" required>
+
+<select name="size">
+<option value="3x4">3x4</option>
+<option value="5x5">5x5</option>
+</select>
+
+<br>
+
+<button type="submit">Baixar Foto</button>
+
+</form>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>
